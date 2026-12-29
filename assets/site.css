@@ -170,3 +170,13 @@ p { margin: 0 0 1em; max-width: 66ch; }
 .hero.short { min-height: min(62vh, 560px); }
 .band.low { align-items: flex-end; }
 .band.low .wrap { padding-bottom: clamp(48px, 8vw, 96px); }
+
+/* journal */
+.journal { max-width: 760px; }
+.toc { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px 26px; margin-bottom: 1em; }
+.toc h2 { font-size: 1.3rem; margin-bottom: 0.4em; }
+.toc ol { list-style: none; padding: 0; margin: 0; columns: 2 18em; column-gap: 32px; }
+.toc li { padding: 5px 0; break-inside: avoid; }
+.toc time { color: var(--muted); font-size: 0.85rem; display: block; }
+.post p { max-width: none; }
+.post .top-link { font-size: 0.9rem; }
