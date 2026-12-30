@@ -228,3 +228,15 @@ p { margin: 0 0 1em; max-width: 66ch; }
 .photo-section .btn { --glass: rgba(255, 255, 255, 0.16); border-color: rgba(255, 255, 255, 0.5); }
 .photo-section .btn:hover { --glass: rgba(255, 255, 255, 0.26); }
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .photo-section .panel { background: rgba(18, 22, 20, 0.7); } }
+
+/* app icons in the contact bar */
+.contact-links { display: inline-flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.social { display: inline-flex; gap: 8px; }
+.contactbar a.app { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 7px; color: #fff; box-shadow: inset 0 1px 0 rgba(255,255,255,0.25), 0 1px 3px rgba(0,0,0,0.25); transition: transform .15s ease; }
+.contactbar a.app:hover { transform: translateY(-1px); }
+.app svg { width: 15px; height: 15px; fill: currentColor; }
+.app.ig { background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285aeb 90%); }
+.app.tt { background: #010101; }
+.app.tt svg { filter: drop-shadow(-1px -1px 0 #25f4ee) drop-shadow(1px 1px 0 #fe2c55); }
+.app.ss { background: #ff6719; }
+@media (prefers-reduced-motion: reduce) { .contactbar a.app { transition: none; } .contactbar a.app:hover { transform: none; } }
