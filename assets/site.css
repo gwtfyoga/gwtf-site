@@ -245,3 +245,29 @@ p { margin: 0 0 1em; max-width: 66ch; }
 .contactbar a.app:hover { transform: translateY(-1px); background-color: rgba(42, 111, 118, 0.8); }
 .app svg { width: 14px; height: 14px; fill: currentColor; filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.25)); }
 @media (prefers-reduced-motion: reduce) { .contactbar a.app { transition: none; } .contactbar a.app:hover { transform: none; } }
+
+/* logo mark: sun (or new moon) over the lake */
+.brand { display: inline-flex; align-items: center; gap: 9px; }
+.brand .mark { width: 30px; height: 30px; flex: none; fill: currentColor; }
+.brand .mark path { fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
+
+/* signature: soft wave edges where photos meet the page, like a shoreline */
+.hero, .band, .photo-section {
+  --wave: clamp(18px, 3vw, 40px);
+  -webkit-mask: linear-gradient(#000 0 0) top / 100% calc(100% - var(--wave) + 1px) no-repeat, url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%201440%2040%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M0%200H1440V20C1320%206%201200%206%201080%2018S840%2038%20720%2030%20480%204%20360%2012%20120%2038%200%2024Z%22/%3E%3C/svg%3E") bottom / 100% var(--wave) no-repeat;
+          mask: linear-gradient(#000 0 0) top / 100% calc(100% - var(--wave) + 1px) no-repeat, url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%201440%2040%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M0%200H1440V20C1320%206%201200%206%201080%2018S840%2038%20720%2030%20480%204%20360%2012%20120%2038%200%2024Z%22/%3E%3C/svg%3E") bottom / 100% var(--wave) no-repeat;
+}
+.photo-section, .band {
+  -webkit-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%201440%2040%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M0%2040H1440V20C1320%2034%201200%2034%201080%2022S840%202%20720%2010%20480%2036%20360%2028%20120%202%200%2016Z%22/%3E%3C/svg%3E") top / 100% var(--wave) no-repeat, linear-gradient(#000 0 0) center / 100% calc(100% - 2 * var(--wave) + 2px) no-repeat, url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%201440%2040%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M0%200H1440V20C1320%206%201200%206%201080%2018S840%2038%20720%2030%20480%204%20360%2012%20120%2038%200%2024Z%22/%3E%3C/svg%3E") bottom / 100% var(--wave) no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%201440%2040%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M0%2040H1440V20C1320%2034%201200%2034%201080%2022S840%202%20720%2010%20480%2036%20360%2028%20120%202%200%2016Z%22/%3E%3C/svg%3E") top / 100% var(--wave) no-repeat, linear-gradient(#000 0 0) center / 100% calc(100% - 2 * var(--wave) + 2px) no-repeat, url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%201440%2040%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M0%200H1440V20C1320%206%201200%206%201080%2018S840%2038%20720%2030%20480%204%20360%2012%20120%2038%200%2024Z%22/%3E%3C/svg%3E") bottom / 100% var(--wave) no-repeat;
+}
+.hero + .section, .photo-section + .section, .band + .section { margin-top: calc(-1 * var(--wave, 30px) + 8px); }
+
+/* credentials, as small glass chips */
+.chips { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 0 0 1.1em; }
+.chips li { font-size: 0.85rem; font-weight: 600; padding: 6px 12px; border-radius: 999px; background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.35); box-shadow: inset 0 1px 0 rgba(255,255,255,0.35); }
+
+/* content drifts up gently as you scroll, like something surfacing */
+.flow-in { opacity: 0; transform: translateY(18px); transition: opacity 0.9s ease, transform 0.9s cubic-bezier(.2,.7,.2,1); }
+.flow-in.shown { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .flow-in { opacity: 1; transform: none; transition: none; } }
