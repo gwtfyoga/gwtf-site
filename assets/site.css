@@ -1,20 +1,30 @@
 /* Go With The Flow — site styles. Plain CSS, no build step. */
 :root {
   --wave-top-img: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%201440%2040%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M0%2040H1440V20C1320%2034%201200%2034%201080%2022S840%202%20720%2010%20480%2036%20360%2028%20120%202%200%2016Z%22/%3E%3C/svg%3E");
-  --lake: #123c46;      /* deep lake blue: main dark colour */
-  --lake-2: #1d5563;
-  --accent: #2a6f76;    /* lake teal: links, labels, menu highlight */
-  --accent-light: #9fd6d1; /* seafoam: links and labels on dark sections */
-  --leaf: #5c7a4c;      /* garden green: small details */
-  --sand: #f7f4ee;      /* page background */
-  --paper: #ffffff;
-  --ink: #1c2a2e;       /* body text */
-  --muted: #55666b;
-  --line: #e2ddd3;
+  /* Colours from Jason Murray's GWTF brand book (Phase One/Two, 2026) */
+  --ocean: #031425;     /* deep ocean blue: text and darkest tones */
+  --lake: #0F3852;      /* clear indigo: main brand blue */
+  --lake-2: #1a4a68;
+  --chocolate: #773030; /* labels */
+  --monstera: #64906E;  /* monstera leaf: decorative only (too light for text) */
+  --amber: #D2973E;     /* decorative only */
+  --mac: #F38839;       /* macaroni + cheese: decorative only */
+  --sun: #F6C962;       /* go piss girl yellow: decorative, and text on dark blue */
+  --accent: #0F3852;    /* links */
+  --accent-light: #F6C962; /* links and labels on dark backgrounds */
+  --leaf: #64906E;
+  --sand: #EEE9E1;      /* linen: page background */
+  --paper: #f8f5f0;
+  --ink: #031425;
+  --muted: #4a5560;
+  --line: #ddd5c8;
   --radius: 14px;
   --max: 1160px;
-  --head: "Fraunces", Georgia, "Times New Roman", serif;
-  --body: "Karla", "Helvetica Neue", Arial, sans-serif;
+  /* Brand fonts: Gotham (primary) and Space Mono (secondary). Montserrat stands in for
+     Gotham until a Gotham web licence is bought; swap the name here when it is. */
+  --head: "Gotham", "Montserrat", "Helvetica Neue", Arial, sans-serif;
+  --body: "Gotham", "Montserrat", "Helvetica Neue", Arial, sans-serif;
+  --mono: "Space Mono", ui-monospace, Menlo, monospace;
 }
 
 * { box-sizing: border-box; min-width: 0; }
@@ -33,9 +43,9 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outlin
 
 h1, h2, h3 {
   font-family: var(--head);
-  font-weight: 600;
+  font-weight: 700;
   line-height: 1.08;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.025em;
   margin: 0 0 0.5em;
 }
 h1 { font-size: clamp(2.4rem, 6vw, 4.2rem); }
@@ -49,7 +59,7 @@ p { margin: 0 0 1em; max-width: 66ch; }
 .dark a { color: var(--accent-light); }
 .dark p { color: #d6e2e0; }
 .paper { background: var(--paper); }
-.eyebrow { font-weight: 600; color: var(--accent); letter-spacing: 0.02em; margin-bottom: 0.6em; }
+.eyebrow { font-family: var(--mono); font-weight: 400; font-size: 0.92rem; color: var(--chocolate); letter-spacing: 0; margin-bottom: 0.7em; }
 .dark .eyebrow { color: var(--accent-light); }
 .lead { font-size: 1.2rem; }
 
@@ -61,14 +71,14 @@ p { margin: 0 0 1em; max-width: 66ch; }
   border-bottom: 1px solid var(--line);
 }
 .top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; flex-wrap: wrap; }
-.brand { font-family: var(--head); font-weight: 600; font-size: 1.25rem; color: var(--lake); text-decoration: none; }
+.brand { font-family: var(--head); font-weight: 700; font-size: 1.2rem; letter-spacing: -0.02em; color: var(--lake); text-decoration: none; }
 .nav { display: flex; gap: 6px 20px; flex-wrap: wrap; }
 .nav a { color: var(--ink); text-decoration: none; padding: 10px 2px; font-weight: 500; }
 .nav a:hover, .nav a[aria-current="page"] { color: var(--accent); text-decoration: underline; text-underline-offset: 6px; }
 
 /* buttons: frosted glass, like an iPhone control */
 .btn {
-  --glass: rgba(18, 60, 70, 0.86);
+  --glass: rgba(15, 56, 82, 0.88);
   display: inline-flex; align-items: center; justify-content: center;
   min-height: 48px; padding: 13px 26px;
   border-radius: 999px;
@@ -81,19 +91,19 @@ p { margin: 0 0 1em; max-width: 66ch; }
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.45),
     inset 0 -1px 0 rgba(0, 0, 0, 0.12),
-    0 8px 24px rgba(10, 30, 36, 0.18);
+    0 8px 24px rgba(3, 20, 37, 0.18);
   -webkit-backdrop-filter: blur(14px) saturate(160%);
   backdrop-filter: blur(14px) saturate(160%);
   transition: transform 0.15s ease, box-shadow 0.2s ease, background-color 0.2s ease;
 }
-.btn:hover { --glass: rgba(18, 60, 70, 0.9); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), inset 0 -1px 0 rgba(0, 0, 0, 0.12), 0 10px 28px rgba(10, 30, 36, 0.24); }
+.btn:hover { --glass: rgba(15, 56, 82, 0.95); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), inset 0 -1px 0 rgba(0, 0, 0, 0.12), 0 10px 28px rgba(3, 20, 37, 0.24); }
 .btn:active { transform: scale(0.97); }
 @media (prefers-reduced-motion: reduce) { .btn { transition: none; } .btn:active { transform: none; } }
 /* over photos and dark sections: clear frosted glass */
 .hero .btn, .band .btn, .dark .btn { --glass: rgba(255, 255, 255, 0.16); border-color: rgba(255, 255, 255, 0.5); }
 .hero .btn:hover, .band .btn:hover, .dark .btn:hover { --glass: rgba(255, 255, 255, 0.26); }
 /* secondary: lighter glass on light backgrounds */
-.btn.ghost { --glass: rgba(255, 255, 255, 0.55); color: var(--lake); border-color: rgba(18, 60, 70, 0.18); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 6px 18px rgba(10, 30, 36, 0.1); }
+.btn.ghost { --glass: rgba(255, 255, 255, 0.55); color: var(--lake); border-color: rgba(15, 56, 82, 0.18); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 6px 18px rgba(3, 20, 37, 0.1); }
 .btn.ghost:hover { --glass: rgba(255, 255, 255, 0.8); }
 .dark .btn.ghost { --glass: rgba(255, 255, 255, 0.12); color: #fff; border-color: rgba(255, 255, 255, 0.4); }
 .btns { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 1.4em; }
@@ -107,7 +117,7 @@ p { margin: 0 0 1em; max-width: 66ch; }
 }
 .hero::before {
   content: ""; position: absolute; inset: 0;
-  background: linear-gradient(180deg, rgba(10, 30, 36, 0.1) 20%, rgba(10, 30, 36, 0.85) 100%);
+  background: linear-gradient(180deg, rgba(3, 20, 37, 0.1) 20%, rgba(3, 20, 37, 0.85) 100%);
 }
 .hero .wrap { position: relative; z-index: 1; padding-bottom: clamp(32px, 5vw, 56px); padding-top: 96px; }
 .hero p { color: #f1f1ec; font-size: 1.2rem; }
@@ -158,7 +168,7 @@ p { margin: 0 0 1em; max-width: 66ch; }
 .legal h2 { font-size: 1.4rem; margin-top: 1.6em; }
 
 /* footer */
-.foot { background: #ece5d8; color: var(--ink); padding: 40px 0 30px; border-top: 1px solid var(--line); }
+.foot { background: #e4ddd1; color: var(--ink); padding: 40px 0 30px; border-top: 1px solid var(--line); }
 .foot .wrap { display: flex; flex-wrap: wrap; gap: 18px 40px; justify-content: space-between; align-items: flex-start; }
 .foot a { color: var(--accent); }
 .foot .brand { color: var(--ink); }
@@ -180,7 +190,7 @@ p { margin: 0 0 1em; max-width: 66ch; }
   display: flex; align-items: center; justify-content: center;
   background: var(--lake) center / cover no-repeat;
 }
-.band::before { content: ""; position: absolute; inset: 0; background: rgba(10, 30, 36, 0.38); }
+.band::before { content: ""; position: absolute; inset: 0; background: rgba(3, 20, 37, 0.38); }
 .band .wrap { position: relative; padding-top: 48px; padding-bottom: 48px; }
 .band h2 { font-size: clamp(2rem, 4.6vw, 3.4rem); max-width: 22ch; margin: 0 auto 0.4em; text-shadow: 0 2px 18px rgba(0, 0, 0, 0.35); }
 .band p { color: #f4f4ef; font-size: 1.2rem; margin: 0 auto; max-width: 46ch; text-shadow: 0 1px 10px rgba(0, 0, 0, 0.4); }
@@ -237,13 +247,13 @@ p { margin: 0 0 1em; max-width: 66ch; }
   display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 8px; color: #fff;
   background:
     linear-gradient(180deg, rgba(255, 255, 255, 0.38) 0%, rgba(255, 255, 255, 0.08) 50%, rgba(255, 255, 255, 0) 51%, rgba(255, 255, 255, 0.06) 100%),
-    rgba(42, 111, 118, 0.55);
+    rgba(15, 56, 82, 0.6);
   border: 1px solid rgba(255, 255, 255, 0.35);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), inset 0 -1px 0 rgba(0, 0, 0, 0.15), 0 2px 6px rgba(0, 0, 0, 0.25);
   -webkit-backdrop-filter: blur(10px) saturate(160%); backdrop-filter: blur(10px) saturate(160%);
   transition: transform .15s ease, background-color .2s ease;
 }
-.contactbar a.app:hover { transform: translateY(-1px); background-color: rgba(42, 111, 118, 0.8); }
+.contactbar a.app:hover { transform: translateY(-1px); background-color: rgba(15, 56, 82, 0.85); }
 .app svg { width: 14px; height: 14px; fill: currentColor; filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.25)); }
 @media (prefers-reduced-motion: reduce) { .contactbar a.app { transition: none; } .contactbar a.app:hover { transform: none; } }
 
@@ -286,3 +296,16 @@ p { margin: 0 0 1em; max-width: 66ch; }
           mask: linear-gradient(#000 0 0) bottom / 100% calc(100% - var(--wave) + 1px) no-repeat, var(--wave-top-img) top / 100% var(--wave) no-repeat;
 }
 .photo-section + .band, .photo-section + .photo-section, .band + .band, .band + .photo-section { z-index: 2; }
+
+/* Brand accents from the palette */
+.contactbar { background: var(--ocean); }
+.top { background: rgba(238, 233, 225, 0.94); }
+.nav a[aria-current="page"] { text-decoration-color: var(--mac); text-decoration-thickness: 2px; }
+.nav a:hover { text-decoration-color: var(--mac); }
+.steps li::before { background: linear-gradient(180deg, rgba(255,255,255,0.3), rgba(255,255,255,0) 70%), var(--amber); color: var(--ocean); }
+.steps strong, .card h3 { letter-spacing: -0.02em; }
+.credit, .note, .post time, .chips li { font-family: var(--mono); }
+.chips li { font-weight: 400; font-size: 0.8rem; }
+.hero .eyebrow, .photo-section .eyebrow, .band .eyebrow { color: var(--sun); opacity: 1; }
+.brand .mark circle { fill: var(--mac); }
+.foot .brand .mark circle { fill: var(--mac); }
