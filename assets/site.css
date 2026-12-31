@@ -1,5 +1,6 @@
 /* Go With The Flow — site styles. Plain CSS, no build step. */
 :root {
+  --wave-top-img: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%201440%2040%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M0%2040H1440V20C1320%2034%201200%2034%201080%2022S840%202%20720%2010%20480%2036%20360%2028%20120%202%200%2016Z%22/%3E%3C/svg%3E");
   --lake: #123c46;      /* deep lake blue: main dark colour */
   --lake-2: #1d5563;
   --accent: #2a6f76;    /* lake teal: links, labels, menu highlight */
@@ -261,7 +262,13 @@ p { margin: 0 0 1em; max-width: 66ch; }
   -webkit-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%201440%2040%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M0%2040H1440V20C1320%2034%201200%2034%201080%2022S840%202%20720%2010%20480%2036%20360%2028%20120%202%200%2016Z%22/%3E%3C/svg%3E") top / 100% var(--wave) no-repeat, linear-gradient(#000 0 0) center / 100% calc(100% - 2 * var(--wave) + 2px) no-repeat, url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%201440%2040%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M0%200H1440V20C1320%206%201200%206%201080%2018S840%2038%20720%2030%20480%204%20360%2012%20120%2038%200%2024Z%22/%3E%3C/svg%3E") bottom / 100% var(--wave) no-repeat;
           mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%201440%2040%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M0%2040H1440V20C1320%2034%201200%2034%201080%2022S840%202%20720%2010%20480%2036%20360%2028%20120%202%200%2016Z%22/%3E%3C/svg%3E") top / 100% var(--wave) no-repeat, linear-gradient(#000 0 0) center / 100% calc(100% - 2 * var(--wave) + 2px) no-repeat, url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%201440%2040%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M0%200H1440V20C1320%206%201200%206%201080%2018S840%2038%20720%2030%20480%204%20360%2012%20120%2038%200%2024Z%22/%3E%3C/svg%3E") bottom / 100% var(--wave) no-repeat;
 }
-.hero + .section, .photo-section + .section, .band + .section { margin-top: calc(-1 * var(--wave, 30px) + 8px); }
+/* Photos overlap their neighbours by one wave height and sit on top, so the gaps in each
+   wave show the real colour of the section next to it (white, sand or the footer). */
+.hero, .band, .photo-section { position: relative; z-index: 1; margin-bottom: calc(-1 * var(--wave)); }
+.band, .photo-section { margin-top: calc(-1 * var(--wave)); }
+.hero + .section, .band + .section, .photo-section + .section { padding-top: calc(clamp(40px, 6vw, 72px) + var(--wave, 30px)); }
+.section:has(+ .band), .section:has(+ .photo-section) { padding-bottom: calc(clamp(40px, 6vw, 72px) + var(--wave, 30px)); }
+.photo-section + .foot, .band + .foot { padding-top: calc(40px + var(--wave, 30px)); }
 
 /* credentials, as small glass chips */
 .chips { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 0 0 1.1em; }
@@ -271,3 +278,11 @@ p { margin: 0 0 1em; max-width: 66ch; }
 .flow-in { opacity: 0; transform: translateY(18px); transition: opacity 0.9s ease, transform 0.9s cubic-bezier(.2,.7,.2,1); }
 .flow-in.shown { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) { .flow-in { opacity: 1; transform: none; transition: none; } }
+
+/* Two photos in a row: the second one's wave laps over the first, with no gap between them. */
+.photo-section:has(+ .band, + .photo-section), .band:has(+ .band, + .photo-section) {
+  margin-bottom: 0;
+  -webkit-mask: linear-gradient(#000 0 0) bottom / 100% calc(100% - var(--wave) + 1px) no-repeat, var(--wave-top-img) top / 100% var(--wave) no-repeat;
+          mask: linear-gradient(#000 0 0) bottom / 100% calc(100% - var(--wave) + 1px) no-repeat, var(--wave-top-img) top / 100% var(--wave) no-repeat;
+}
+.photo-section + .band, .photo-section + .photo-section, .band + .band, .band + .photo-section { z-index: 2; }
